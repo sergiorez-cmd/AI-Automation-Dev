@@ -100,8 +100,22 @@ Icon=utilities-terminal
 Terminal=true
 Categories=Utility;
 ```
-
 ```bash
 chmod +x Antigravity.desktop
 sudo cp -a Antigravity.desktop /usr/share/applications/
 ```
+## 9° Criar Credenciais para Google Gmail, Drive, Docs, etc
+
+1° Acessar console com sua conta Gmail
+
+2° Criar um novo projeto chamado n8n
+
+3° Ativar APIs Google (Drive, Gmail, Docs, etc)
+
+4° Criar permissão OAuth (adicione seu gmail, publico alvo externo)
+
+5° Adicionar usuário de teste com seu gmail
+
+6° Criar ID do cliente OAuth (Aplicativo Web, adicionar URL de redirecionamento fornecida pelo n8n)
+
+7° Acessar área do cliente e copiar ID e Secret Key para autenticação OAuth via n8n
