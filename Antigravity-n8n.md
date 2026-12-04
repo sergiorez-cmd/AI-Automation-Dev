@@ -361,3 +361,9 @@ sudo cp -a Antigravity.desktop /usr/share/applications/
 6° Criar ID do cliente OAuth (Aplicativo Web, adicionar URL de redirecionamento fornecida pelo n8n)
 
 7° Acessar área do cliente e copiar ID e Secret Key para autenticação OAuth via n8n
+
+## 10° Gerar API-Keys de IA
+
+https://aistudio.google.com
+
+https://groq.com
