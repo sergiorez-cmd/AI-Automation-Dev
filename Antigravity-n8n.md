@@ -277,8 +277,10 @@ Me ajude a configurar este MCP https://github.com/czlonkowski/n8n-mcp
  
 * Permita as configurações automatizadas até finalizar a configuração
 
-* Para confirmar digite o prompt `gostaria de saber se a conexão do n8n está OK, se há algum servidor MCP disponível e qual diretório esta alocado?`
-
+* Para confirmar digite o prompt
+```text
+gostaria de saber se a conexão do n8n está OK, se há algum servidor MCP disponível e qual diretório esta alocado?
+```
 * Ou verifique em `Customizations >> Installed`
 
 ---
