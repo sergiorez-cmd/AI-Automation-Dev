@@ -279,11 +279,12 @@ Me ajude a configurar este MCP https://github.com/czlonkowski/n8n-mcp
 
 * Para confirmar digite o prompt
 ```text
-gostaria de saber se a conexão do n8n está OK, se há algum servidor MCP disponível e qual diretório esta alocado?
+Gostaria de saber se a conexão do n8n está OK, se há algum servidor MCP disponível e qual diretório esta alocado?
 ```
-* Ou verifique em `Customizations >> Installed`
+* Ou verifique em na interface do Antigravity `Customizations >> Installed`
 
 ---
+### Exemplo de resposta se tudo estiver OK
 
 Sim, atualmente há **1 servidor MCP** configurado e disponível:
 
