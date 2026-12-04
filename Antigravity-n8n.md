@@ -26,7 +26,7 @@ https://ngrok.com/docs/gateway/examples/n8n
 
 https://ngrok.com/use-cases/share-localhost
 
-__Obs:__ Criar os arquivos abaixo na pasta de projetos do Antigravity e alterar as configurações de dominio, senhas, api-keys, token conforme seu ambiente.
+__Obs:__ Criar os arquivos abaixo na pasta de projetos do Antigravity e alterar as configurações de domínio, senhas, api-keys, tokens conforme seu ambiente.
 
 Modelo de arquivo `docker-compose.yaml`
 ```yaml
@@ -260,19 +260,24 @@ Executar o stack no Docker:
 ```shell
 sudo docker compose up -d
 ```
-## 7° Agora utilize o prompt do Antigravity para configurar o n8n-MCP
+## 7° Agora gere uma API-Token do n8n e utilize o prompt do Antigravity para configurar o n8n-MCP
+
+* Acesse a interface do n8n e gere uma api-token (https://seu-dominio.ngrok-free.app/settings/api)
+
+* No Antrigravity digite o seguinte prompt
+  
 ```text
 Me ajude a configurar este MCP https://github.com/czlonkowski/n8n-mcp
 ```
 * Forneça o link e chave API do seu n8n
 
-  https://your-n8n-instance.ngrok.app
+  Link n8n "https://seu-dominio.ngrok-free.app"
 
-  API n8n = "pc3MiOiJuOG4iLCJqdGkiOiI3NmNjZjA4My0yOTc5LTRhNDUtYjZiNC02MTZiMjIzMzAwNGEiLCJpY"
+  API n8n = "sua-API-n8n-aqui"
  
 * Permita as configurações automatizadas até finalizar a configuração
 
-* Para confirmar digite o prompt `gostaria de saber se há algum servidor mcp disponível e qual diretório esta alocado?`
+* Para confirmar digite o prompt `gostaria de saber se a conexão do n8n está OK, se há algum servidor MCP disponível e qual diretório esta alocado?`
 
 * Ou verifique em `Customizations >> Installed`
 
