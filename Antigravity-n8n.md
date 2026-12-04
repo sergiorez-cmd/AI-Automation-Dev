@@ -260,9 +260,9 @@ Executar o stack no Docker:
 ```shell
 sudo docker compose up -d
 ```
-## 7° Agora gere uma API-Token do n8n e utilize o prompt do Antigravity para configurar o n8n-MCP
+## 7° Agora gere uma API-Key do n8n e utilize o prompt do Antigravity para configurar o n8n-MCP
 
-* Acesse a interface do n8n e gere uma api-token (https://seu-dominio.ngrok-free.app/settings/api)
+* Acesse a interface do n8n e gere uma api-key (https://seu-dominio.ngrok-free.app/settings/api)
 
 * No Antrigravity digite o seguinte prompt
   
@@ -273,7 +273,7 @@ Me ajude a configurar este MCP https://github.com/czlonkowski/n8n-mcp
 
   Link n8n "https://seu-dominio.ngrok-free.app"
 
-  API n8n = "sua-API-n8n-aqui"
+  API-Key n8n = "sua-API-Key-n8n-aqui"
  
 * Permita as configurações automatizadas até finalizar a configuração
 
