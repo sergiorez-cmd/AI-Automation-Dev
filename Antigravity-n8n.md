@@ -1,14 +1,14 @@
-# Antigravity + n8n MCP + n8n server Ngrok
+# Antigravity + n8n MCP + n8n Ngrok
 
 ## 1° Faça o download do Antigravity para Linux no link oficial do Google 
 
 https://antigravity.google/download
 
-## 2° Crie uma pasta chamada de Antrigravity no diretório /home/seu_user e descompacte o arquivo dentro
+## 2° Crie uma pasta chamada de Antrigravity no diretório `/home/seu_user` e descompacte o arquivo dentro
 ```bash
 tar -xvzf Antigravity.tar.gz 
 ```
-## 3° Acessar o diretório do /home/seu_user/Antigravity/Antigravity-x64 e executar
+## 3° Acessar o diretório do `/home/seu_user/Antigravity/Antigravity-x64` e executar
 ```bash
 ./antigravity
 ```
@@ -26,6 +26,178 @@ https://ngrok.com/docs/gateway/examples/n8n
 
 https://ngrok.com/use-cases/share-localhost
 
+Modelo de arquivo docker-compose.yaml
+```yaml
+services:
+  # SQL DATABASE MANAGER
+  postgres:
+    image: postgres:17-alpine
+    container_name: stack_postgres
+    restart: unless-stopped
+    command: ["postgres", "-c", "max_connections=1000"]
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_N8N_DB:-n8n}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_N8N_DB:-n8n}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - stack_net
+
+  # NOSQL CACHE
+  redis:
+    image: redis:7-alpine
+    container_name: stack_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - stack_net
+
+  # WORKFLOW AUTOMATION PLATAFORM
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: stack_n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      GENERIC_TIMEZONE: ${TZ:-America/Sao_Paulo}
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: ${POSTGRES_N8N_DB:-n8n}
+      DB_POSTGRESDB_USER: ${POSTGRES_USER:-postgres}
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+      N8N_HOST: ${N8N_HOST:-localhost}
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-https://seu-dominio.ngrok-free.app/}
+      N8N_EDITOR_BASE_URL: ${N8N_EDITOR_BASE_URL:-https://seu-dominio.ngrok-free.app/}
+      N8N_SECURE_COOKIE: "false"
+      N8N_PROXY_HOPS: 1
+      # Task Runners (modo externo)
+      N8N_RUNNERS_MODE: ${N8N_RUNNERS_MODE:-external}
+      N8N_RUNNERS_BROKER_LISTEN_ADDRESS: ${N8N_RUNNERS_BROKER_LISTEN_ADDRESS:-0.0.0.0}
+      N8N_RUNNERS_AUTH_TOKEN: ${N8N_RUNNERS_AUTH_TOKEN}
+      N8N_NATIVE_PYTHON_RUNNER: ${N8N_NATIVE_PYTHON_RUNNER:-true}
+      # Community Nodes
+      N8N_COMMUNITY_PACKAGES_ENABLED: "true"
+      N8N_VERIFIED_PACKAGES_ENABLED: "true"
+      N8N_UNVERIFIED_PACKAGES_ENABLED: "true"
+      N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE: "true"
+      # Opcional: para usar Redis em modo fila (exige adicionar um container worker)
+      # EXECUTIONS_MODE: queue
+      # QUEUE_BULL_REDIS_HOST: redis
+      # QUEUE_BULL_REDIS_PORT: 6379
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - stack_net
+
+  task-runners:
+    image: n8nio/runners:latest
+    container_name: n8n-runners
+    restart: unless-stopped
+    environment:
+      N8N_RUNNERS_TASK_BROKER_URI: http://n8n:5679
+      N8N_RUNNERS_AUTH_TOKEN: ${N8N_RUNNERS_AUTH_TOKEN}
+      N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT: 15
+    depends_on:
+      - n8n
+    networks:
+      - stack_net
+
+  # REST API for WhatsApp
+  evolution-api:
+    image: evoapicloud/evolution-api:v2.3.7
+    container_name: stack_evolution_api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      SERVER_PORT: 8080
+      SERVER_URL: ${EVOLUTION_SERVER_URL:-http://localhost:8080}
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY}
+      # Banco de dados (PostgreSQL)
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_EVOLUTION_DB:-evolution}?schema=public
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "true"
+      DATABASE_SAVE_MESSAGE_UPDATE: "true"
+      DATABASE_SAVE_DATA_CONTACTS: "true"
+      DATABASE_SAVE_DATA_CHATS: "true"
+      # Cache (Redis)
+      CACHE_REDIS_ENABLED: "true"
+      CACHE_REDIS_URI: redis://redis:6379/0
+      CACHE_REDIS_PREFIX_KEY: evolution
+      CACHE_REDIS_SAVE_INSTANCES: "false"
+      CACHE_LOCAL_ENABLED: "false"
+      # Comportamento
+      DEL_INSTANCE: "false"
+    volumes:
+      - evolution_instances:/evolution/instances
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - stack_net
+
+  # SECURE TUNNELING
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: stack_ngrok
+    restart: unless-stopped
+    env_file: .env
+    command: http --url=${NGROK_DOMAIN} n8n:5678
+    ports:
+      - "4040:4040"
+    depends_on:
+      - n8n
+      - evolution-api
+    networks:
+      - stack_net
+
+volumes:
+  postgres_data:
+  redis_data:
+  n8n_data:
+  evolution_instances:
+
+networks:
+  stack_net:
+    driver: bridge
+```
+Modelo de arquivo .env
+```text
+
+```
 ## 7° Agora utilize o prompt do Antigravity para configurar o n8n-MCP
 ```text
 Me ajude a configurar este MCP https://github.com/czlonkowski/n8n-mcp
