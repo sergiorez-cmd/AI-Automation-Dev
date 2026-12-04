@@ -246,7 +246,12 @@ EVOLUTION_SERVER_URL=http://localhost:8080
 # Obtenha seu token em: https://dashboard.ngrok.com/get-started/your-authtoken
 NGROK_DOMAIN=seu-dominio.ngrok-free.app
 NGROK_AUTHTOKEN=seu-token-ngrok-aqui
-
+```
+Modelo de arquivo init-db.sql
+```sql
+-- Cria o banco de dados separado para a Evolution API
+-- (O banco 'n8n' já é criado automaticamente via POSTGRES_DB)
+CREATE DATABASE evolution;
 ```
 ## 7° Agora utilize o prompt do Antigravity para configurar o n8n-MCP
 ```text
