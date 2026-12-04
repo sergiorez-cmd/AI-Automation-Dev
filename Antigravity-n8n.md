@@ -26,7 +26,9 @@ https://ngrok.com/docs/gateway/examples/n8n
 
 https://ngrok.com/use-cases/share-localhost
 
-Modelo de arquivo docker-compose.yaml
+__Obs:__ Criar os arquivos abaixo na pasta de projetos do Antigravity e alterar as configurações de dominio, senhas, api-keys, token conforme seu ambiente.
+
+Modelo de arquivo `docker-compose.yaml`
 ```yaml
 services:
   # SQL DATABASE MANAGER
@@ -194,7 +196,7 @@ networks:
   stack_net:
     driver: bridge
 ```
-Modelo de arquivo .env
+Modelo de arquivo `.env`
 ```md
 # ==========================================
 # Geral
@@ -247,11 +249,16 @@ EVOLUTION_SERVER_URL=http://localhost:8080
 NGROK_DOMAIN=seu-dominio.ngrok-free.app
 NGROK_AUTHTOKEN=seu-token-ngrok-aqui
 ```
-Modelo de arquivo init-db.sql
+Modelo de arquivo `init-db.sql`
 ```sql
 -- Cria o banco de dados separado para a Evolution API
 -- (O banco 'n8n' já é criado automaticamente via POSTGRES_DB)
 CREATE DATABASE evolution;
+```
+
+Executar o stack no Docker: 
+```shell
+sudo docker compose up -d
 ```
 ## 7° Agora utilize o prompt do Antigravity para configurar o n8n-MCP
 ```text
