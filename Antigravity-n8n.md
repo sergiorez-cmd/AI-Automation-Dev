@@ -195,7 +195,57 @@ networks:
     driver: bridge
 ```
 Modelo de arquivo .env
-```text
+```md
+# ==========================================
+# Geral
+# ==========================================
+TZ=America/Sao_Paulo
+GENERIC_TIMEZONE="America/Sao_Paulo"
+
+# ==========================================
+# PostgreSQL (compartilhado entre n8n e Evolution API)
+# ==========================================
+POSTGRES_USER=postgres
+# Gere um senha segura (https://1password.com/pt/password-generator)
+POSTGRES_PASSWORD=sua-senha-segura-aqui
+POSTGRES_N8N_DB=n8n
+POSTGRES_EVOLUTION_DB=evolution
+
+# ==========================================
+# Redis
+# ==========================================
+# Gere um senha segura (https://1password.com/pt/password-generator)
+REDIS_PASSWORD=sua-senha-segura-aqui
+
+# ==========================================
+# n8n
+# ==========================================
+# Gere uma chave aleatória com: openssl rand -hex 24
+N8N_ENCRYPTION_KEY=sua-chave-aqui
+# Atualize com a URL HTTPS gerada pelo ngrok (ex: https://seu-dominio.ngrok-free.app/)
+N8N_HOST=seu-dominio.ngrok-free.app
+N8N_WEBHOOK_URL="https://seu-dominio.ngrok-free.app/"
+N8N_EDITOR_BASE_URL="https://seu-dominio.ngrok-free.app/"
+N8N_RUNNERS_ENABLED=true
+N8N_RUNNERS_MODE=external
+N8N_RUNNERS_BROKER_LISTEN_ADDRESS=0.0.0.0
+# Gere uma chave aleatória com: openssl rand -base64 32
+N8N_RUNNERS_AUTH_TOKEN=sua-chave-aqui
+N8N_NATIVE_PYTHON_RUNNER=true
+      
+# ==========================================
+# Evolution API (v2)
+# ==========================================
+# Gere uma chave aleatória com: openssl rand -hex 32
+EVOLUTION_API_KEY=sua-chave-aqui
+EVOLUTION_SERVER_URL=http://localhost:8080
+
+# ==========================================
+# ngrok
+# ==========================================
+# Obtenha seu token em: https://dashboard.ngrok.com/get-started/your-authtoken
+NGROK_DOMAIN=seu-dominio.ngrok-free.app
+NGROK_AUTHTOKEN=seu-token-ngrok-aqui
 
 ```
 ## 7° Agora utilize o prompt do Antigravity para configurar o n8n-MCP
